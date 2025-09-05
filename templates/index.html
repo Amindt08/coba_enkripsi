@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Encryption App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body.dark-mode {
+            background-color: #121212;
+            color: #f1f1f1;
+        }
+        .dark-mode .card {
+            background-color: #1e1e1e;
+            color: #f1f1f1;
+        }
+        .dark-mode .card-header {
+            background-color: #333;
+            color: #fff;
+        }
+        .dark-mode .form-control, 
+        .dark-mode .form-select {
+            background-color: #2a2a2a;
+            color: #f1f1f1;
+            border: 1px solid #555;
+        }
+        .dark-mode .btn-primary {
+            background-color: #0d6efd;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg rounded-4">
+                <div class="card-header d-flex justify-content-between align-items-center rounded-top-4">
+                    <h2 class="m-0">Aplikasi Enkripsi</h2>
+                    <button id="toggleTheme" class="btn btn-sm btn-outline-light">🌙 Dark</button>
+                </div>
+                <div class="card-body p-4">
+
+                    {% if result %}
+                        <div class="alert alert-success text-center">
+                            <strong>Hasil:</strong> {{ result }}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST">
+                        <!-- Input Text -->
+                        <div class="mb-3">
+                            <label class="form-label">Teks</label>
+                            <input type="text" name="text" class="form-control" required>
+                        </div>
+
+                        <!-- Pilih Metode -->
+                        <div class="mb-3">
+                            <label class="form-label">Metode Enkripsi</label>
+                            <select name="method" class="form-select" required>
+                                <option value="caesar">Caesar</option>
+                                <option value="vigenere">Vigenere</option>
+                                <option value="aes">AES</option>
+                                <option value="rsa">RSA</option>
+                            </select>
+                        </div>
+
+                        <!-- Pilih Aksi -->
+                        <div class="mb-3">
+                            <label class="form-label">Aksi</label>
+                            <select name="action" class="form-select" required>
+                                <option value="encrypt">Encrypt</option>
+                                <option value="decrypt">Decrypt</option>
+                            </select>
+                        </div>
+
+                        <!-- Shift untuk Caesar -->
+                        <div class="mb-3">
+                            <label class="form-label">Shift (Caesar Cipher)</label>
+                            <input type="number" name="shift" value="3" class="form-control">
+                        </div>
+
+                        <!-- Key untuk Vigenere -->
+                        <div class="mb-3">
+                            <label class="form-label">Key (Vigenere Cipher)</label>
+                            <input type="text" name="key" class="form-control">
+                        </div>
+
+                        <!-- Tombol Submit -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3">Proses</button>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="card-footer text-center small text-muted">
+                    Dibuat untuk Tugas Kriptografi & Keamanan Informasi
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        if (document.body.classList.contains("dark-mode")) {
+            toggleBtn.textContent = "☀️ Light";
+            toggleBtn.classList.remove("btn-outline-light");
+            toggleBtn.classList.add("btn-outline-warning");
+        } else {
+            toggleBtn.textContent = "🌙 Dark";
+            toggleBtn.classList.remove("btn-outline-warning");
+            toggleBtn.classList.add("btn-outline-light");
+        }
+    });
+</script>
+</body>
+</html>
